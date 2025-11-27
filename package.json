@@ -1,7 +1,7 @@
 {
   "name": "dsign",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.8.0",
   "type": "module",
   "homepage": "https://github.com/Ser4ph83/dsing.git",
   "scripts": {

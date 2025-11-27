@@ -2,6 +2,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import MediapipeProcessor from "./components/MediapipeProcessor";
 import "./App.css";
+import packageJson from "../package.json";
 
 function App() {
   const videoRef = useRef(null);
@@ -152,8 +153,27 @@ function App() {
 
         </div>
       </main>
+
+ <footer
+        style={{
+          marginTop: "40px",
+          padding: "15px 0",
+          textAlign: "center",
+          color: "#020202ff",
+          background: "rgba(255, 255, 255, 1)",
+          fontSize: "14px",
+          borderRadius: "0 0 25px 25px",
+        }}
+      >
+        © 2025 DSIGN Todos os direitos reservados — Versão {packageJson.version}
+      </footer>
+
     </div>
+
+    
+
   );
 }
 
 export default App;
+
