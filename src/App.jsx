@@ -93,6 +93,20 @@ function App() {
     setMessage(isCameraOn ? "Câmera ativa. Aguardando MediaPipe..." : "Câmera desligada.");
   }, [isCameraOn]);
 
+
+  useEffect(() => {
+  const handleKeyDown = (e) => {
+    // Pressionou Backspace → apaga última letra
+    if (e.key === "Backspace" && recognizedText.length > 0) {
+      setRecognizedText((prev) => prev.slice(0, prev.length - 1));
+      e.preventDefault(); // evita apagar coisas fora do app
+    }
+  };
+
+  document.addEventListener("keydown", handleKeyDown);
+  return () => document.removeEventListener("keydown", handleKeyDown);
+}, [recognizedText]);
+
   return (
     <div className="App">
       <header className="app-header">
